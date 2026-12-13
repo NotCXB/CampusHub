@@ -2,31 +2,33 @@
 
 [Open CampusHub on GitHub Pages](https://notcxb.github.io/CampusHub/)
 
-CampusHub helps students plan their week. The dashboard brings assignment deadlines, upcoming campus activities and current weather together so students can decide what to work on and where to go next.
+CampusHub is a tool which allows students to organise their weekly schedule. It displays information such as the weather, assignment due dates and campus events to help students determine their plans.
 
 ## Using CampusHub
 
-| Page | What you can do |
+| Page | Description |
 | --- | --- |
-| Dashboard | Check the current New York City temperature, the next three unfinished assignments and up to three upcoming events. Follow a quick link to see more. |
-| Planner | Enter an assignment, course and due date, then select **Add task**. Check the box to mark it complete, uncheck it to reopen it or select **Delete** to remove it. |
-| Campus Map | Choose a category to filter the location list. Select **All** to restore the full directory. The illustrative map stays visible for orientation. |
-| Resources | Type a title or provider to filter the study links instantly. For books, enter a title in the second field and select **Search books** to find up to eight Open Library matches. |
-| Events | Browse upcoming sample events in date order. Past events disappear automatically. |
-| Settings | Save a display name and choose a light or dark theme. **Reset preferences** leaves assignments intact. |
+| Dashboard | Displays the latest New York City temperature, next three incomplete assignments and maximum of three upcoming events. There is also a shortcut link for further details. |
+| Planner | Add new tasks with subject, course and deadline using the **Add task** button. Tasks can be completed/uncompleted or deleted. |
+| Campus Map | Filter locations based on categories. Click **All** to view all locations again. A dummy map will always be displayed for reference. |
+| Resources | Search resources based on resource title/provider. To search for books, provide the book title in the second field and click **Search books**. This will display up to eight results from Open Library. |
+| Events | View a list of sample upcoming events sorted by date. Old events are removed from the list. |
+| Settings | Set your name and toggle themes. **Reset preferences** will reset settings but keep assignments. |
 
-Tasks and preferences stay in this browser's local storage. Clearing site data removes them. The local preview and the published site have separate storage.
+The planner and user preferences are stored in the browser's local storage. Removing cache/data from the browser will delete them. Local testing and deployed version will have different local storages.
 
 ## Technologies
 
-- Semantic HTML5 with labeled forms, descriptive map text, a keyboard skip link and live status updates.
-- Bootstrap 5.3.3 from jsDelivr for cards, buttons, forms and responsive columns. Custom CSS uses Grid, Flexbox and media queries for navigation and page layouts.
-- JavaScript modules with input, click, change and submit events, the Fetch API and localStorage.
-- [Open-Meteo](https://open-meteo.com/) supplies the temperature in Fahrenheit. [Open Library](https://openlibrary.org/) receives submitted book titles. Both features show a message when unavailable.
+- Uses semantic HTML5 including labelled form elements, meaningful descriptions for maps, skip link and real time update.
+- Bootstrap 5.3.3 via jsDelivr CDN used for components like cards, buttons, form controls and responsive grid system. CSS written using Grid, Flexbox and Media Queries to style pages and navigation bar.
+- JavaScript implemented using ES6 Modules, DOM events (input/click/change/submit), Fetch API and localStorage.
+- Temperature fetched from [Open-Meteo](https://open-meteo.com/) (in Fahrenheit). Book submissions sent to [Open Library](https://openlibrary.org/). If these services fail, appropriate messages are shown to users.
 
 ## Run locally
 
-Install Git and Python 3, then run these commands in a terminal.
+Prerequisites : Git and Python 3
+
+Use the following commands in a terminal window:
 
 ~~~sh
 git clone https://github.com/NotCXB/CampusHub.git
@@ -34,24 +36,28 @@ cd CampusHub
 python -m http.server 8000 --bind 127.0.0.1
 ~~~
 
-Open [the local dashboard](http://127.0.0.1:8000/). Use python3 in place of python if needed. Serving the folder over HTTP lets the browser load JavaScript modules. Internet access is needed for Bootstrap and the live services. No build step or API keys are required. Press Ctrl+C to stop the server.
+Visit [local dashboard](http://127.0.0.1:8000/). Replace `python` with `python3` if necessary. Running a simple web server will enable browser support for JS modules. Requires internet connection for fetching external libraries and APIs. No build process nor API key required. Stop the server using Ctrl+C
 
 ## Deploy on GitHub Pages
 
-1. Push the project to the main branch with index.html at the repository root.
-2. In the repository, open **Settings > Pages**. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose **main** and **/ (root)**, then save. Subsequent pushes to main publish updates automatically.
-4. Once the Pages deployment finishes, open the published URL. Visit each page and check the map, weather and book results. Keep internal paths relative so they work under /CampusHub/.
+1. Push the project on main branch including index.html in root folder.
+2. Go to **Settings > Pages** in the repo. On **Build and deployment** tab choose **Deploy from a branch**.
+3. Select **main** and **/ (root)** and deploy. Any changes pushed to main will be deployed.
+4. After the deployment is done go to the site url and test the different pages and features like maps, weather and books search. Remember to use relative paths for everything inside /CampusHub/.
 
 ## Testing
 
-In Chrome DevTools, toggle the device toolbar and try widths of 320, 390, 768 and 1440 pixels in both themes. Check that all navigation links are visible and pages fit without horizontal scrolling. Use Tab and Enter to test the skip link and form controls.
+Use chrome dev tools device toolbar to test responsive design on different sizes (320, 390, 768 and 1440 pixels) in both themes. Test that all links are displayed correctly and there is no horizontal scroll. Also test skip link using Tab and Enter keys.
 
-Add a long assignment, reload, mark it complete and confirm it leaves the dashboard. Delete it from the planner. Try each map filter, search for a resource with no matches and search Open Library for Dune. Check that saved preferences survive a reload.
+Test adding a large assignment, reloading and marking it as completed to see if it disappears from the dashboard. Remove it from planner.
+
+Try all map filters. Search for something that does not exist. Search open library for Dune.
+
+Test persistence of settings when reloading the page.
 
 ## Future improvements
 
-- Replace the sample locations in js/data.js and the illustration in assets/campus-map.svg with a verified campus directory and map.
-- Connect the events list to a campus calendar so it stays current after the sample dates pass.
-- Make the weather location configurable. The coordinates and city label currently live in js/dashboard.js.
-- Add calendar export for assignments.
+- Update js/data.js example places and assets/campus-map.svg image to actual campus data and map.
+- Integrate with campus calendar for events to ensure events remain up-to-date once the demo period has passed.
+- Allow configuration of weather location (currently hardcoded in js/dashboard.js).
+- Export assignments to calendar
